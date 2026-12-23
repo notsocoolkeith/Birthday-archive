@@ -1,0 +1,247 @@
+
+/* GENERAL WEBSITE SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f5ef;
+    color: #333;
+}
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* PAGE 1: ENVELOPE */
+
+#envelope-page {
+    background-color: #f8f5ef;
+}
+
+.envelope-container {
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 230px;
+    height: 150px;
+    background-color: #d8c3a5;
+    border-radius: 4px;
+    margin: auto;
+    transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background-color: #d8c3a5;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 85px solid #c7ae8b;
+    z-index: 3;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+}
+
+.envelope-container p {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #777;
+}
+
+
+/* PAGE 2: BREAKING NEWS */
+
+#news-page {
+    gap: 20px;
+    background-color: #f8f5ef;
+}
+
+#news-page h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 900;
+}
+
+#news-page h2 {
+    font-size: clamp(24px, 5vw, 45px);
+    font-weight: 900;
+}
+
+.cat-meme {
+    width: 280px;
+    max-width: 90%;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+#suspicious-button {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#suspicious-button:hover {
+    background-color: #666;
+    transform: scale(1.05);
+}
+
+
+/* PAGE 3: GIFT BOXES */
+
+#gifts-page {
+    justify-content: flex-start;
+    padding-top: 70px;
+    background-color: #f8f5ef;
+}
+
+#gifts-page h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+#gifts-page > p {
+    color: #777;
+    margin-bottom: 45px;
+}
+
+.gift-area {
+    width: 100%;
+    max-width: 750px;
+    min-height: 430px;
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 45px;
+}
+
+.gift {
+    width: 140px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gift:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.gift-box {
+    font-size: 75px;
+}
+
+.gift p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.gift audio {
+    width: 150px;
+    margin-top: 10px;
+    display: none;
+}
+
+.gift audio.visible {
+    display: block;
+}
+
+#letter-button {
+    margin-top: 50px;
+    border: none;
+    background: transparent;
+    font-size: 40px;
+    cursor: pointer;
+    color: #333;
+    transition: transform 0.3s;
+}
+
+#letter-button:hover {
+    transform: translateY(8px);
+}
+
+
+/* PAGE 4: PERSONAL LETTER */
+
+#letter-page {
+    background-color: #eee6d9;
+}
+
+.letter {
+    background-color: #fffdf8;
+    padding: 50px;
+    max-width: 600px;
+    width: 100%;
+    min-height: 400px;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    line-height: 1.8;
+}
+
+.letter h1 {
+    margin-bottom: 30px;
+    font-size: 26px;
+}
+
+.letter p {
+    margin-bottom: 20px;
+}
+
+
+/* MOBILE SETTINGS */
+
+@media (max-width: 600px) {
+
+    .gift-area {
+        gap: 35px 15px;
+    }
+
+    .gift {
+        width: 120px;
+    }
+
+    .gift-box {
+        font-size: 65px;
+    }
+
+    .letter {
+        padding: 30px 22px;
+    }
+
+}
