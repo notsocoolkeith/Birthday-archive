@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAGE 1: ENVELOPE -->
+    <section id="envelope-page" class="page">
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body"></div>
+            </div>
+            <p>Click to open</p>
+        </div>
+    </section>
+
+
+    <!-- PAGE 2: BREAKING NEWS -->
+    <section id="news-page" class="page hidden">
+
+        <h1>BREAKING NEWS:</h1>
+        <h2>THIS IDIOT IS TURNING 23</h2>
+
+        <img
+            src="assets/cat-meme.jpg"
+            alt="Birthday cat meme"
+            class="cat-meme"
+        >
+
+        <button id="suspicious-button">
+            A totally not suspicious button
+        </button>
+
+    </section>
+
+
+    <!-- PAGE 3: VOICE NOTES -->
+    <section id="gifts-page" class="page hidden">
+
+        <h1>Some gifts for you 🎁</h1>
+        <p>Go ahead. Open them. We dare you.</p>
+
+        <div class="gift-area">
+
+            <div class="gift" data-audio="assets/audio/voice1.mp3">
+                <div class="gift-box">🎁</div>
+                <p>Person One</p>
+                <audio controls></audio>
+            </div>
+
+            <div class="gift" data-audio="assets/audio/voice2.mp3">
+                <div class="gift-box">🎁</div>
+                <p>Person Two</p>
+                <audio controls></audio>
+            </div>
+
+            <div class="gift" data-audio="assets/audio/voice3.mp3">
+                <div class="gift-box">🎁</div>
+                <p>Person Three</p>
+                <audio controls></audio>
+            </div>
+
+        </div>
+
+        <button id="letter-button">↓</button>
+
+    </section>
+
+
+    <!-- PAGE 4: PERSONAL LETTER -->
+    <section id="letter-page" class="page hidden">
+
+        <div class="letter">
+            <h1>A little something for you...</h1>
+
+            <p>
+                Dear [Name],
+            </p>
+
+            <p>
+                Write your personal birthday letter here.
+            </p>
+
+            <p>
+                Happy 23rd Birthday!
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
