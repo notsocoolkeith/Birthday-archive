@@ -4,46 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Birthday Surprise</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
-
 <body>
 
-    <!-- PAGE 1: ENVELOPE -->
-    <section id="envelope-page" class="page">
+    <!-- Envelope page -->
+    <section id="envelope-page">
         <div class="envelope-container">
-            <div class="envelope" id="envelope">
-                <div class="envelope-flap"></div>
+            <div class="envelope">
                 <div class="envelope-body"></div>
+                <div class="envelope-flap"></div>
             </div>
             <p>Click to open</p>
         </div>
     </section>
 
+    <!-- Breaking news page -->
+    <section id="news-page" class="hidden">
+        <h1>BREAKING 🚨 NEWS:</h1>
+        <h2>THIS IDIOT IS TURNING 23</h2>
 
-    <!-- PAGE 2: BREAKING NEWS -->
-    <section id="news-page" class="page hidden">
-
-        <h1>🚨BREAKING NEWS:</h1>
-        <h2>THIS IDIOT IS TURNING 23‼️🚨</h2>
-
-        <img
-            src="assets/cat-meme.jpg"
-            alt="Birthday cat meme"
-            class="cat-meme"
-        >
+        <img src="assets/cat-meme.jpg" 
+             alt="Birthday cat meme" 
+             class="cat-meme">
 
         <button id="suspicious-button">
             A totally not suspicious button
         </button>
-
     </section>
 
-
-    <!-- PAGE 3: VOICE NOTES -->
-    <section id="gifts-page" class="page hidden">
-
+    <!-- Voice notes page -->
+    <section id="gifts-page" class="hidden">
         <h1>Some gifts for you 🎁</h1>
         <p>Go ahead. Open them. We dare you.</p>
 
@@ -70,34 +62,16 @@
         </div>
 
         <button id="letter-button">↓</button>
-
     </section>
 
-
-    <!-- PAGE 4: PERSONAL LETTER -->
-    <section id="letter-page" class="page hidden">
-
+    <!-- Personal letter -->
+    <section id="letter-page" class="hidden">
         <div class="letter">
-            <h1>A little something for you...</h1>
-
-            <p>
-                Dear [Name],
-            </p>
-
-            <p>
-                Write your personal birthday letter here.
-            </p>
-
-            <p>
-                Happy 23rd Birthday!
-            </p>
-
+            <h1>Happy Birthday!</h1>
+            <p>Your personal letter goes here.</p>
         </div>
-
     </section>
 
-
-    <script src="script.js"></script>
-
+    <script src="script.js?v=2"></script>
 </body>
 </html>
