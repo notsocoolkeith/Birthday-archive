@@ -1,26 +1,23 @@
 
-/* GENERAL WEBSITE SETTINGS */
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
+    margin: 0;
+    background: #f8f5ef;
     font-family: Arial, sans-serif;
-    background-color: #f8f5ef;
-    color: #333;
+    color: #222;
 }
 
-.page {
+section {
     min-height: 100vh;
-    width: 100%;
+    padding: 30px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px;
     text-align: center;
 }
 
@@ -28,259 +25,188 @@ body {
     display: none !important;
 }
 
-
-/* PAGE 1: ENVELOPE */
-
-#envelope-page {
-    background-color: #f8f5ef;
-}
+/* WHITE ENVELOPE */
 
 .envelope-container {
     cursor: pointer;
 }
 
-.envelope {
-    position: relative;
-    width: 230px;
-    height: 150px;
-    background-color: #d8c3a5;
-    border-radius: 4px;
-    margin: auto;
-    transition: transform 0.3s ease;
+.envelope-container p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 25px;
 }
 
-.envelope:hover {
-    transform: translateY(-5px);
+.envelope {
+    position: relative;
+    width: 380px;
+    height: 250px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    perspective: 1000px;
 }
 
 .envelope-body {
     position: absolute;
     inset: 0;
-    background-color: #d8c3a5;
-    border-radius: 4px;
-    z-index: 2;
+    background: white;
+    border-radius: 5px;
+}
+
+.envelope-body::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fafafa;
+    clip-path: polygon(0 100%, 50% 40%, 100% 100%);
 }
 
 .envelope-flap {
     position: absolute;
     top: 0;
     left: 0;
-    width: 0;
-    height: 0;
-    border-left: 115px solid transparent;
-    border-right: 115px solid transparent;
-    border-top: 85px solid #c7ae8b;
-    z-index: 3;
+    width: 100%;
+    height: 145px;
+    background: #eeeeee;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
     transform-origin: top;
     transition: transform 0.6s ease;
+    z-index: 3;
 }
 
-.envelope-container p {
-    margin-top: 25px;
-    font-size: 14px;
-    color: #777;
-}
-
-
-/* PAGE 2: 🚨BREAKING NEWS🚨 */
-
-#news-page {
-    gap: 20px;
-    background-color: #f8f5ef;
-}
+/* BREAKING NEWS */
 
 #news-page h1 {
-    font-size: clamp(35px, 7vw, 65px);
+    color: #d60000;
+    font-size: clamp(32px, 6vw, 60px);
+    margin: 0 0 12px;
     font-weight: 900;
 }
 
 #news-page h2 {
-    font-size: clamp(24px, 5vw, 45px);
+    color: #d60000;
+    font-size: clamp(22px, 4vw, 40px);
+    margin: 0 0 25px;
     font-weight: 900;
 }
 
 .cat-meme {
     width: 280px;
     max-width: 90%;
-    border-radius: 8px;
-    margin: 15px 0;
+    margin: 10px 0 25px;
+    border-radius: 5px;
 }
 
-#suspicious-button {
-    background-color: #333;
+button {
+    padding: 14px 24px;
+    background: #222;
     color: white;
     border: none;
-    padding: 15px 25px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 15px;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-#suspicious-button:hover {
-    background-color: #666;
-    transform: scale(1.05);
+button:hover {
+    background: #444;
 }
 
-
-/* PAGE 3: GIFT BOXES */
-
-#gifts-page {
-    justify-content: flex-start;
-    padding-top: 70px;
-    background-color: #f8f5ef;
-}
-
-#gifts-page h1 {
-    font-size: 35px;
-    margin-bottom: 12px;
-}
-
-#gifts-page > p {
-    color: #777;
-    margin-bottom: 45px;
-}
+/* SCATTERED GIFTS */
 
 .gift-area {
-    width: 100%;
-    max-width: 750px;
-    min-height: 430px;
     position: relative;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 45px;
+    width: 650px;
+    max-width: 100%;
+    height: 420px;
+    margin: 20px auto;
 }
 
 .gift {
-    width: 140px;
-    cursor: pointer;
-    transition: transform 0.3s ease;
+    position: absolute;
+    text-align: center;
+    transform: translateX(-50%);
 }
 
-.gift:hover {
-    transform: scale(1.1) rotate(5deg);
+.gift:nth-child(1) {
+    top: 20px;
+    left: 20%;
+}
+
+.gift:nth-child(2) {
+    top: 110px;
+    left: 78%;
+}
+
+.gift:nth-child(3) {
+    top: 245px;
+    left: 43%;
 }
 
 .gift-box {
     font-size: 75px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.gift-box:hover {
+    transform: scale(1.15);
 }
 
 .gift p {
-    margin-top: 8px;
+    margin: 5px 0;
     font-size: 14px;
 }
 
 .gift audio {
+    display: none;
     width: 150px;
     margin-top: 10px;
-    display: none;
-}
-
-.gift audio.visible {
-    display: block;
 }
 
 #letter-button {
-    margin-top: 50px;
-    border: none;
     background: transparent;
+    color: #222;
     font-size: 40px;
-    cursor: pointer;
-    color: #333;
-    transition: transform 0.3s;
 }
 
-#letter-button:hover {
-    transform: translateY(8px);
-}
-
-
-/* PAGE 4: PERSONAL LETTER */
-
-#letter-page {
-    background-color: #eee6d9;
-}
+/* PERSONAL LETTER */
 
 .letter {
-    background-color: #fffdf8;
-    padding: 50px;
-    max-width: 600px;
-    width: 100%;
-    min-height: 400px;
-    text-align: left;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    background: white;
+    padding: 40px;
+    width: 600px;
+    max-width: 100%;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     line-height: 1.8;
+    text-align: left;
 }
 
-.letter h1 {
-    margin-bottom: 30px;
-    font-size: 26px;
-}
+/* MOBILE FRIENDLY */
 
-.letter p {
-    margin-bottom: 20px;
-}
-
-
-/* MOBILE SETTINGS */
-
-@media (max-width: 600px) {
-
-    .gift-area {
-        gap: 35px 15px;
-    }
-
-    .gift {
-        width: 120px;
-    }
-
-    .gift-box {
-        font-size: 65px;
-    }
-
-    .letter {
-        padding: 30px 22px;
-    }
-
-}
-/* Bigger white envelope */
-.envelope {
-    width: 340px;
-    height: 220px;
-    background: #ffffff;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.envelope-body {
-    background: #ffffff;
-    width: 100%;
-    height: 100%;
-}
-
-.envelope-flap {
-    border-left: 170px solid transparent;
-    border-right: 170px solid transparent;
-    border-top: 120px solid #eeeeee;
-}
-
-/* Red breaking news headline */
-#news-page h1,
-#news-page h2 {
-    color: #d60000;
-}
-
-/* Keep envelope fitting on smaller phones */
-@media (max-width: 400px) {
+@media (max-width: 450px) {
     .envelope {
-        width: 280px;
-        height: 180px;
+        width: 290px;
+        height: 195px;
     }
 
     .envelope-flap {
-        border-left-width: 140px;
-        border-right-width: 140px;
-        border-top-width: 100px;
+        height: 110px;
+    }
+
+    .gift-box {
+        font-size: 60px;
+    }
+
+    .gift audio {
+        width: 115px;
+    }
+
+    .letter {
+        padding: 25px;
     }
 }
