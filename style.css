@@ -82,7 +82,7 @@ body {
 }
 
 
-/* PAGE 2: BREAKING NEWS */
+/* PAGE 2: 🚨BREAKING NEWS🚨 */
 
 #news-page {
     gap: 20px;
@@ -244,4 +244,43 @@ body {
         padding: 30px 22px;
     }
 
+}
+/* Bigger white envelope */
+.envelope {
+    width: 340px;
+    height: 220px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.envelope-body {
+    background: #ffffff;
+    width: 100%;
+    height: 100%;
+}
+
+.envelope-flap {
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-top: 120px solid #eeeeee;
+}
+
+/* Red breaking news headline */
+#news-page h1,
+#news-page h2 {
+    color: #d60000;
+}
+
+/* Keep envelope fitting on smaller phones */
+@media (max-width: 400px) {
+    .envelope {
+        width: 280px;
+        height: 180px;
+    }
+
+    .envelope-flap {
+        border-left-width: 140px;
+        border-right-width: 140px;
+        border-top-width: 100px;
+    }
 }
