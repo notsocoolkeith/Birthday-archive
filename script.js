@@ -1,55 +1,62 @@
-// Get the pages
+
 const envelopePage = document.getElementById("envelope-page");
 const newsPage = document.getElementById("news-page");
 const giftsPage = document.getElementById("gifts-page");
 const letterPage = document.getElementById("letter-page");
 
-// Open the envelope
 const envelope = document.querySelector(".envelope-container");
 const flap = document.querySelector(".envelope-flap");
 
+// Open envelope
 envelope.addEventListener("click", () => {
     flap.style.transform = "rotateX(180deg)";
 
     setTimeout(() => {
         envelopePage.classList.add("hidden");
         newsPage.classList.remove("hidden");
+        window.scrollTo(0, 0);
     }, 650);
 });
 
-// Open the gifts page
-const suspiciousButton = document.getElementById("suspicious-button");
+// Open gifts page
+document.getElementById("suspicious-button")
+    .addEventListener("click", () => {
+        newsPage.classList.add("hidden");
+        giftsPage.classList.remove("hidden");
+        window.scrollTo(0, 0);
+    });
 
-suspiciousButton.addEventListener("click", () => {
-    newsPage.classList.add("hidden");
-    giftsPage.classList.remove("hidden");
-});
-
-// Play voice notes
+// Play voice recordings
 document.querySelectorAll(".gift").forEach((gift) => {
     const giftBox = gift.querySelector(".gift-box");
     const audio = gift.querySelector("audio");
-    const audioFile = gift.dataset.audio;
 
     giftBox.addEventListener("click", () => {
-        if (!audio.src || !audio.src.endsWith(audioFile)) {
-            audio.src = audioFile;
+
+        document.querySelectorAll("audio").forEach((other) => {
+            if (other !== audio) {
+                other.pause();
+            }
+        });
+
+        if (!audio.getAttribute("src")) {
+            audio.src = gift.dataset.audio;
         }
 
-        audio.classList.remove("hidden");
+        audio.style.display = "block";
+
         audio.play().catch(() => {
-            // The visitor can press play using the audio controls.
+            // Audio file may not have been uploaded yet.
         });
     });
 });
 
-// Reveal the personal letter
-const letterButton = document.getElementById("letter-button");
+// Reveal letter
+document.getElementById("letter-button")
+    .addEventListener("click", () => {
+        letterPage.classList.remove("hidden");
 
-letterButton.addEventListener("click", () => {
-    letterPage.classList.remove("hidden");
-
-    letterPage.scrollIntoView({
-        behavior: "smooth"
+        letterPage.scrollIntoView({
+            behavior: "smooth"
+        });
     });
-});
